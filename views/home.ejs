@@ -1,0 +1,197 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: #172033;
+            background: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            width: min(900px, calc(100% - 32px));
+            margin: 56px auto;
+            line-height: 1.6;
+        }
+
+        h1 {
+            margin: 0;
+            color: #52617a;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 4px 0 28px;
+            color: #14213d;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        p {
+            padding: 14px 18px;
+            border: 1px solid #b7e4ca;
+            border-radius: 10px;
+            background: #eaf8ef;
+            color: #17643b;
+            overflow-wrap: anywhere;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            padding: 22px;
+            border: 1px solid #e1e7f0;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(27 43 71 / 6%);
+        }
+
+        form label {
+            grid-column: 1 / -1;
+            color: #34425b;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid #cbd4e1;
+            border-radius: 8px;
+            color: #172033;
+            font: inherit;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4263eb;
+            outline: 3px solid rgb(66 99 235 / 16%);
+        }
+
+        button {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #4263eb;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 150ms ease, transform 150ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            background: #3451c6;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 28px;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(27 43 71 / 6%);
+        }
+
+        th,
+        td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #e8edf4;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf0ff;
+            color: #263d82;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        td {
+            color: #34425b;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                margin: 32px auto;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            form label {
+                grid-column: auto;
+            }
+
+            th,
+            td {
+                padding: 10px 8px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to my project</h1>
+    <h2>URL Shortener</h2>
+    <% if (locals.id) { %>
+     <p>URL Generated: http://localhost:8001/<%= id %></p>
+    <% } %>
+
+    <div>
+        <form method="POST" action="/url">
+            <label for="">Enter your original URL</label>
+            <input type="text" name="url" placeholder="http//example.com"/>
+            <button type="submit">Generate</button>
+        </form>
+    </div>
+      <% if (locals.urls) { %>
+        <table>
+            <thead>
+                <th>Sr. NO.</th>
+                <th>ShortID</th>
+                <th>Redirect</th>
+                <th>Clicks</th>
+            </thead>
+            <tbody>
+                <% urls.forEach((url,indx) => { %>
+                    <tr>
+                 <td><%= indx+1 %> </td>
+                 <td><%= url.shortId %></td>
+                 <td><%= url.redirectURL %></td>
+                 <td><%= url.visitHistory.length %></td>
+                 </tr>
+                <% }) %>
+            </tbody>
+        </table>
+       
+      <% } %>
+    <div>
+
+    </div>
+</body>
+</html>
