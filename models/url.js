@@ -10,7 +10,11 @@ const urlSchema= new mongoose.Schema({
         type:String,
         required:true
     },
-    visitHistory:[ { time:{ type:Date } } ]
+    visitHistory:[ { time:{ type:Date } } ],
+    createdBy:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'users'
+    }
 
 },
 {timestamps:true}

@@ -1,10 +1,20 @@
 const express=require("express")
 const path=require("path")
+const cookieParser=require("cookie-parser")
+
+//requiring all admin creater middlewares
+const{restrictToLoggedinUserOnly,checkAuth}=require('./middlewares/auth')
+
+//connectiont to mongodb
+const {connectToMongoDB}=require('./connect')
+
+const app=express()
+
+//all routes
 const urlRoute=require('./routes/url')
 const URL=require("./models/url")
-const {connectToMongoDB}=require('./connect')
 const staticRoute=require('./routes/staticRouter')
-const app=express()
+const userRoute=require('./routes/user')
 
 const PORT=8001
 
@@ -17,12 +27,14 @@ app.set('views',path.resolve("./views"))
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser())
 
 
 
-app.use('/',urlRoute);
-app.use('/url',urlRoute);
-app.use('/',staticRoute);
+// app.use('/',urlRoute);
+app.use('/url',restrictToLoggedinUserOnly, urlRoute);
+app.use('/',checkAuth,staticRoute);
+app.use('/user',userRoute);
 
 
 app.listen(PORT,()=>console.log(`server started at PORT: ${PORT}`))
